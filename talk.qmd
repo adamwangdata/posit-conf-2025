@@ -1,0 +1,393 @@
+---
+title: <span style="color:white"> </span>
+format: 
+  revealjs:
+    title-slide-attributes:
+      data-background-image: "images/title.png"
+      data-background-size: contain
+    logo: images/nmdp.png
+    css: styles.css
+---
+
+## {background-image="images/pierce.png"}
+
+# We use our superpowers to identify donors
+
+# How do we get insights to production?
+
+## We ran reports every morning
+
+::::: {.columns}
+
+:::: {.column width="40%"}
+![](images/developer.png){width="250"}
+![](images/alarm-clock.png){width="125" .fragment}
+::::
+
+:::: {.column width="5%"}
+::::
+
+:::: {.column width="55%"}
+::: {layout="[1, 10]"}
+![](images/r-logo.png){width="40"} 
+
+`new_donor_list.R`
+
+![](images/r-logo.png){width="40"} 
+
+`calculate_drs.R`
+
+![](images/whitespace.png){width="40"} 
+
+...
+
+![](images/r-logo.png){width="40"} 
+
+`script_20.R`
+:::
+::::
+
+:::::
+
+::: {.notes}
+So, about 5 years ago, we were a small data team running ad-hoc analyses in R. Some of these became useful, and stakeholders wanted them refreshed every morning.
+
+So I'd wake up, run a series of scripts. As you can imagine, this was quite tedious and manual.
+:::
+
+## We were feeling lucky...
+
+![](images/old-google.png)
+
+::: {.notes}
+So as one did back in the day, we were feeling lucky and searched how to automate running R Scripts: 
+:::
+
+## First result: Windows Task Scheduler
+
+::::: {.columns}
+
+:::: {.column width="40%" .fragment fragment-index=0}
+![](images/developer.png){width="250"}
+![](images/alarm-clock.png){width="125"}
+::::
+
+:::: {.column width="10%" .fragment fragment-index=1}
+![](images/divider.png){height="300"}
+::::
+
+:::: {.column width="50%" .fragment fragment-index=1}
+![](images/data-center.png)
+::::
+:::::
+
+::: {.incremental}
+* When reports failed, we didn't always know
+* Syncing was tough: laptop `->` Git `->` server
+:::
+
+## We re-invented the wheel...
+
+::::: {.columns}
+
+:::: {style="text-align: center;"}
+
+::: {.column width=45% .fragment fragment-index=0}
+Our Wheel
+![](images/square-wheel.jpg)
+:::
+
+::: {.column width="10%" .fragment fragment-index=1}
+::: 
+
+::: {.column width=45% .fragment fragment-index=1}
+![](images/posit-connect.svg){height="50"}
+![](images/posit-wheel.jpg)
+:::
+
+::::
+:::::
+
+## I'm giving this talk because... 
+
+![](images/new-google.png)
+
+# Why we love Posit Connect
+
+## [1. Scheduling and Monitoring out of the box]{.r-fit-text}
+
+::: {.incremental}
+
+* No more manual report runs; proactive alerting
+![](images/status-report.png)
+
+:::
+
+::: {.notes}
+I still need my alarm clock, but not to run 20 reports at 8:30am
+:::
+
+## [2. We don't have to change how we work]{.r-fit-text}
+
+::: {.incremental}
+
+* Develop in your favorite IDE
+![](images/test.png)
+
+<!-- Remove vertical space -->
+<p style="margin:-50px;"></p>
+
+* With your favorite tools
+![](images/fav-tools.png)
+
+:::
+
+## Compared to Alternatives...
+
+::: {.fragment}
+
+* We don't need to develop in Docker containers ![](images/docker-logo.png){height="40" .center}
+<!-- Remove vertical space -->
+<p style="margin:-10px;"></p>
+![](images/dockerfile.png)
+
+<!-- Remove vertical space -->
+<p style="margin:-50px;"></p>
+
+:::
+
+::: {.fragment}
+* We don't need to restructure our code into Lambdas ![](images/lambda-logo.png){height="40" .center}
+    
+    ``` {.python code-line-numbers="4" }
+    import boto3
+    s3 = boto3.client("s3")
+
+    def lambda_handler(event, context):
+        input_bucket = event["Records"][0]["s3"]["bucket"]["name"]
+        input_key =  event["Records"][0]["s3"]["object"]["key"]
+        try:
+            response = s3.get_object(Bucket=input_bucket, Key=input_key)
+    ```
+
+
+:::
+
+## 3. An entire UI for your content
+
+![](images/storefront.png)
+
+# Our Data Science Architecture
+
+## Always starts with an idea
+
+- We want to predict the likelihood a donor is willing and able to donate -- the Donor Readiness Score (DRS).
+
+::: {.fragment}
+
+- Local EDA, training, validation
+
+![](images/build-1-ide.png){.absolute top="250" left="700" width="200"}
+
+:::
+
+::: {.column width="50%" .fragment}
+
+```python
+from drs import model 
+
+scores = model.predict(data)
+```
+
+:::
+
+## Always starts with an idea   {auto-animate=true}
+
+![](images/build-1-ide.png){.absolute top="250" left="700" width="200"}
+
+## Deploy onto Posit Connect   {auto-animate=true}
+
+![](images/build-1-ide.png){.absolute top="89" left="0" width="267"}
+
+![](images/build-2-connect.png){.absolute top="90" left="267" width="800"}
+
+## Deploy onto Posit Connect   {auto-animate=true}
+
+![](images/build-1-ide.png){.absolute top="89" left="40" width="200"}
+
+![](images/build-2-connect.png){.absolute top="90" left="240" width="600"}
+
+<!-- Add vertical space -->
+<p style="margin:300px;"></p>
+
+```sh
+rsconnect write-manifest quarto .  # Python
+rsconnect::writeManifest()         # R
+```
+
+<!-- Remove vertical space -->
+<p style="margin:-10px;"></p>
+
+::::: {.columns}
+
+:::: {.column width="50%" .fragment}
+
+![](images/git-backed-deploy.png)
+
+::::
+
+:::: {.column width="50%"}
+
+::: {.incremental}
+
+* [https://connect.nmdp.org/my-awesome-report](https://connect.nmdp.org/my-awesome-report)
+
+* Checks for updates every 15 minutes
+
+:::
+
+::::
+
+:::::
+
+## Deploy onto Posit Connect  {auto-animate=true}
+
+![](images/build-1-ide.png){.absolute top="89" left="40" width="200"}
+
+![](images/build-2-connect.png){.absolute top="90" left="240" width="600"}
+
+
+## Connect to Database  {auto-animate=true}
+
+![](images/build-1-ide.png){.absolute top="89" left="40" width="200"}
+
+![](images/build-2-connect.png){.absolute top="90" left="240" width="600"}
+
+![](images/build-3-snowflake.png){.absolute top="350" left="550" width=380}
+
+## Connect to Database  {auto-animate=true}
+
+![](images/build-1-ide.png){.absolute top="0" left="-100" width="40"}
+
+![](images/build-2-connect.png){.absolute top="90" left="440" width="600"}
+
+![](images/build-3-snowflake.png){.absolute top="350" left="520" width=550}
+
+::: {.column width="40%"}
+
+* One time setup
+* Posit Pro Drivers support most databases
+
+:::
+
+
+<!-- Add vertical space -->
+<p style="margin:120px;"></p>
+
+::: {.column width="61%" .fragment}
+
+* Score millions of donors/day
+* Leverage warehouse for larger compute needs: Snowpark Python 
+
+:::
+
+## Connect to Database  {auto-animate=true}
+
+![](images/build-1-ide.png){.absolute top="89" left="40" width="200"}
+
+![](images/build-2-connect.png){.absolute top="90" left="240" width="600"}
+
+![](images/build-3-snowflake.png){.absolute top="350" left="550" width=380}
+
+## Use Internal Packages  {auto-animate=true}
+
+![](images/build-1-ide.png){.absolute top="89" left="40" width="200"}
+
+![](images/build-2-connect.png){.absolute top="90" left="240" width="600"}
+
+![](images/build-3-snowflake.png){.absolute top="350" left="550" width=380}
+
+![](images/build-4-package-manager.png){.absolute top="350" left="180" width=460}
+
+
+
+## Use Internal Packages    {auto-animate=true}
+
+![](images/build-1-ide.png){.absolute top="0" left="700" width="40"}
+
+![](images/build-2-connect.png){.absolute top="0" left="750" width="125"}
+
+![](images/build-3-snowflake.png){.absolute top="0" left="900" width=95}
+
+![](images/build-4-package-manager.png){.absolute top="270" left="150" width=800}
+
+:::: {.column width="40%"}
+* Automatically build new package versions
+::::
+
+:::: {.column width="10%"}
+::::
+
+::: {.column width="50%" .fragment}
+* Install like any other package:
+
+    ```sh
+    pip install custom-package        
+    ```
+
+    ```r
+    install.packages("customPackage")
+    ```
+:::
+
+
+## Use Internal Packages  {auto-animate=true}
+
+
+![](images/build-1-ide.png){.absolute top="89" left="40" width="200"}
+
+![](images/build-2-connect.png){.absolute top="90" left="240" width="600"}
+
+![](images/build-3-snowflake.png){.absolute top="350" left="550" width=380}
+
+![](images/build-4-package-manager.png){.absolute top="350" left="180" width=460}
+
+
+## Connecting Our Data Sources {auto-animate=true}
+
+![](images/build-3-snowflake.png){.absolute top="200" left="300" width=300}
+![](images/build-9-database-cover.png){.absolute top="190" left="300" width=300}
+
+![](images/build-10-arrow.png){.absolute top="300" left="300" width=125}
+
+![](images/build-5-registry.png){.absolute top="200" left="0" width=300}
+
+![](images/build-10-arrow.png){.absolute top="300" left="615" width=125}
+![](images/build-6-matchsource.png){.absolute top="125" left="750" width=300}
+
+
+## Putting all the pieces together...  {auto-animate=true}
+
+![](images/build-1-ide.png){.absolute top="89" left="40" width="200"}
+
+![](images/build-2-connect.png){.absolute top="90" left="240" width="600"}
+
+![](images/build-3-snowflake.png){.absolute top="350" left="550" width=380}
+
+![](images/build-4-package-manager.png){.absolute top="350" left="180" width=460}
+
+![](images/build-5-registry.png){.absolute top="425" left="40" width=200}
+
+![](images/build-6-matchsource.png){.absolute top="90" left="850" width=195}
+
+![](images/build-7-input-connectors.png){.absolute top="270" left="-10" width=850}
+
+![](images/build-8-output-connectors.png){.absolute top="360" left="935" width=100}
+
+## Thank You!
+
+Slides: [github.com/adamwangdata/posit-conf-2025](https://github.com/adamwangdata/posit-conf-2025)
+
+<!-- Add vertical space -->
+<p style="margin:50px;"></p>
+![](images/linkedin.png){.center} [linkedin.com/in/adamwangdata/](linkedin.com/in/adamwangdata/)
