@@ -230,7 +230,7 @@ rsconnect::writeManifest()         # R
 
 ::::: {.columns}
 
-:::: {.column width="50%" .fragment}
+:::: {.column width="40%" .fragment}
 
 ![](images/git-backed-deploy.png)
 
@@ -267,7 +267,7 @@ rsconnect::writeManifest()         # R
 
 ## Connect to Database  {auto-animate=true}
 
-![](images/build-1-ide.png){.absolute top="0" left="-100" width="40"}
+![](images/build-1-ide.png){.absolute top="0" left="-75" width="40"}
 
 ![](images/build-2-connect.png){.absolute top="90" left="440" width="600"}
 
@@ -386,8 +386,16 @@ rsconnect::writeManifest()         # R
 
 ## Thank You!
 
-Slides: [github.com/adamwangdata/posit-conf-2025](https://github.com/adamwangdata/posit-conf-2025)
 
 <!-- Add vertical space -->
 <p style="margin:50px;"></p>
-![](images/linkedin.png){.center} [linkedin.com/in/adamwangdata/](linkedin.com/in/adamwangdata/)
+Slides: [github.com/adamwangdata/posit-conf-2025](https://github.com/adamwangdata/posit-conf-2025)
+
+
+<!-- Add vertical space -->
+<p style="margin:50px;"></p>
+Read more: [https://posit.co/about/customer-stories/nmdp/](https://posit.co/about/customer-stories/nmdp/)
+
+<!-- Add vertical space -->
+<p style="margin:50px;"></p>
+Connect with me: ![](images/linkedin.png){.center} [linkedin.com/in/adamwangdata/](linkedin.com/in/adamwangdata/)
